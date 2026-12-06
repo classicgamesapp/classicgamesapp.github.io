@@ -3,135 +3,219 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sudoku – Classic Number Puzzle</title>
-<meta name="description" content="A calm, clean sudoku game. Eight difficulty levels, a daily puzzle, pencil notes and a 16x16 Colossus board. Plays entirely offline.">
+<title>Classic Games – Calm, Clean Puzzle Games</title>
+<meta name="description" content="Classic Games makes calm, clean puzzle games for Android. Sudoku – Classic Number Puzzle and Classic Jigsaw Puzzle.">
+<link rel="icon" type="image/png" href="https://classicgamesapp.github.io/favicon.png">
+<link rel="apple-touch-icon" href="https://classicgamesapp.github.io/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#FCFBF7;
-  --ink:#16181C;
-  --ink-soft:#5D636E;
-  --rule:#D9D4C6;
-  --grid:rgba(20,30,60,0.06);
-  --blue:#123C99;
-  --blue-bright:#2660DE;
-  --blue-soft:#EDF2FD;
+  --navy:#0A1B4D;
+  --navy-2:#0F2E7A;
+  --blue:#1565D8;
+  --gold:#F5B82E;
+  --paper:#F6F8FD;
+  --card:#FFFFFF;
+  --ink:#141A26;
+  --soft:#5B6577;
+  --rule:#DDE4F2;
   --serif:'Source Serif 4', Georgia, 'Times New Roman', serif;
   --sans:'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
 }
 @media (prefers-color-scheme: dark){
-  :root{
-    --paper:#15171B; --ink:#E9E6DE; --ink-soft:#9AA1AD; --rule:#343941;
-    --grid:rgba(160,185,255,0.06); --blue:#A8C3FF; --blue-bright:#5A8CF0; --blue-soft:#1B2437;
-  }
+  :root{--paper:#0D111A; --card:#151B28; --ink:#EDEAE2; --soft:#9AA3B5; --rule:#262E3F;}
 }
 *{box-sizing:border-box;}
 body{
-  margin:0; min-height:100vh;
-  background-color:var(--paper);
-  background-image:
-    repeating-linear-gradient(0deg, var(--grid) 0 1px, transparent 1px 26px),
-    repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 26px);
-  color:var(--ink);
+  margin:0; min-height:100vh; display:flex; flex-direction:column;
+  background:var(--paper); color:var(--ink);
   font-family:var(--serif); font-size:17px; line-height:1.6;
   -webkit-text-size-adjust:100%;
-  display:flex; flex-direction:column;
 }
-.wrap{max-width:660px; width:100%; margin:0 auto; padding:0 22px; flex:1 0 auto;}
+.wrap{max-width:980px; width:100%; margin:0 auto; padding:0 24px;}
 
-header{padding:72px 0 10px; text-align:center;}
-.board{
-  width:132px; height:132px; margin:0 auto 30px;
-  display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr);
-  border:2.5px solid var(--ink); border-radius:6px; overflow:hidden;
-  background:var(--paper);
+/* hero */
+.hero{
+  position:relative; overflow:hidden; color:#fff; text-align:center;
+  background:
+    radial-gradient(900px 380px at 50% 115%, rgba(21,101,216,.55), transparent 70%),
+    linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+  padding:92px 0 128px;
 }
-.board span{
-  display:flex; align-items:center; justify-content:center;
-  font-family:var(--serif); font-size:27px; font-weight:600;
-  border-right:1px solid var(--rule); border-bottom:1px solid var(--rule);
+.hero::before{
+  content:""; position:absolute; inset:0; opacity:.12;
+  background-image:
+    repeating-linear-gradient(0deg, #fff 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(90deg, #fff 0 1px, transparent 1px 40px);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+          mask-image:radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
 }
-.board span:nth-child(3n){border-right:none;}
-.board span:nth-child(n+7){border-bottom:none;}
-.board .e{color:var(--blue);}
+.hero .wrap{position:relative;}
+.eyebrow{
+  font-family:var(--sans); font-size:12.5px; font-weight:600; letter-spacing:.22em;
+  text-transform:uppercase; color:var(--gold); margin:0 0 18px;
+}
+h1{font-size:clamp(44px,9vw,76px); font-weight:700; letter-spacing:-.025em; line-height:1; margin:0;}
+h1 em{font-style:italic; color:var(--gold); font-weight:600;}
+.lede{font-size:clamp(18px,2.6vw,21px); max-width:46ch; margin:26px auto 0; color:rgba(255,255,255,.82);}
+.hero-cta{margin-top:34px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;}
 
-h1{font-size:clamp(38px,9vw,56px); font-weight:700; letter-spacing:-.02em; margin:0; line-height:1;}
-.sub{
-  font-family:var(--sans); font-size:13px; font-weight:500;
-  letter-spacing:.17em; text-transform:uppercase; color:var(--ink-soft);
-  margin:14px 0 0;
-}
-.lede{font-size:19px; margin:30px auto 0; max-width:44ch;}
-
-.cta{margin:36px 0 0; display:flex; flex-wrap:wrap; gap:12px; justify-content:center;}
 .btn{
-  font-family:var(--sans); font-size:14.5px; font-weight:500; text-decoration:none;
-  padding:12px 24px; border-radius:8px; display:inline-block;
-  border:1.5px solid var(--ink); color:var(--ink); background:transparent;
+  font-family:var(--sans); font-size:14.5px; font-weight:600; text-decoration:none;
+  padding:12px 22px; border-radius:10px; display:inline-block; line-height:1.2;
+  border:1.5px solid var(--rule); color:var(--ink); background:transparent;
+  transition:transform .15s ease, background .15s ease, border-color .15s ease;
 }
-.btn:hover{background:var(--blue-soft); border-color:var(--blue-bright); color:var(--blue);}
-.btn.primary{background:var(--blue-bright); border-color:var(--blue-bright); color:#fff;}
-.btn.primary:hover{filter:brightness(1.08); color:#fff;}
+.btn:hover{transform:translateY(-1px); border-color:var(--blue);}
+.btn.gold{background:var(--gold); border-color:var(--gold); color:#1A1400;}
+.btn.gold:hover{filter:brightness(1.06);}
+.btn.ghost{border-color:rgba(255,255,255,.4); color:#fff;}
+.btn.ghost:hover{background:rgba(255,255,255,.1); border-color:#fff;}
+.btn.primary{background:var(--blue); border-color:var(--blue); color:#fff;}
+.btn.primary:hover{filter:brightness(1.1);}
 
-hr{border:none; border-top:1px solid var(--rule); margin:56px 0;}
+/* games */
+.games{margin-top:-72px; position:relative; display:grid; grid-template-columns:repeat(2,1fr); gap:24px;}
+.game{
+  background:var(--card); border:1px solid var(--rule); border-radius:18px; overflow:hidden;
+  box-shadow:0 18px 40px -22px rgba(10,27,77,.45);
+  display:flex; flex-direction:column;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.game:hover{transform:translateY(-4px); box-shadow:0 26px 50px -22px rgba(10,27,77,.55);}
+.art{height:190px; display:flex; align-items:center; justify-content:center; position:relative;}
+.art.sudoku{background:linear-gradient(135deg,#FFF9EA,#F4E8C8);}
+.art.jigsaw{background:linear-gradient(135deg,#1565D8,#0A1B4D);}
+.art svg{height:128px; width:auto; filter:drop-shadow(0 10px 14px rgba(10,27,77,.28));}
+.body{padding:26px 26px 28px; display:flex; flex-direction:column; flex:1;}
+.tag{font-family:var(--sans); font-size:11.5px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--blue); margin:0 0 8px;}
+.body h2{font-size:26px; line-height:1.15; margin:0; font-weight:700; letter-spacing:-.01em;}
+.body h2 a{color:inherit; text-decoration:none;}
+.body h2 a:hover{color:var(--blue);}
+.body p.d{margin:10px 0 0; color:var(--soft); font-size:16.5px;}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 0; padding:0; list-style:none;}
+.chips li{font-family:var(--sans); font-size:12.5px; font-weight:500; padding:4px 11px; border-radius:99px; background:rgba(21,101,216,.09); color:var(--blue);}
+@media (prefers-color-scheme: dark){ .chips li{background:rgba(90,140,240,.16); color:#A8C3FF;} .tag{color:#7FA6F5;} }
+.actions{margin-top:auto; padding-top:22px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;}
+.actions .plain{font-family:var(--sans); font-size:13.5px; color:var(--soft); text-decoration:none; border-bottom:1px solid var(--rule); margin-left:4px;}
+.actions .plain:hover{color:var(--blue); border-color:var(--blue);}
 
-h2{font-size:15px; font-family:var(--sans); font-weight:600; letter-spacing:.02em; margin:0 0 20px;}
-.features{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:26px 32px; margin:0 0 10px; padding:0; list-style:none;}
-.features li{margin:0;}
-.features b{display:block; font-family:var(--sans); font-size:14.5px; font-weight:600; margin-bottom:3px;}
-.features span{color:var(--ink-soft); font-size:16px;}
+/* principles */
+.principles{margin:84px 0 0; display:grid; grid-template-columns:repeat(3,1fr); gap:34px;}
+.principles .n{font-family:var(--sans); font-size:12.5px; font-weight:600; letter-spacing:.2em; color:var(--gold);}
+.principles h3{margin:8px 0 6px; font-size:21px; line-height:1.2;}
+.principles p{margin:0; color:var(--soft); font-size:16.5px;}
+
+/* contact */
+.contact{
+  margin:84px 0 0; border-radius:18px; padding:38px 30px; text-align:center; color:#fff;
+  background:linear-gradient(135deg,var(--navy-2),var(--navy));
+}
+.contact h2{margin:0; font-size:28px;}
+.contact p{margin:10px auto 22px; max-width:42ch; color:rgba(255,255,255,.8);}
 
 footer{
-  flex-shrink:0; margin-top:70px; padding:26px 22px 40px;
-  border-top:1px solid var(--rule);
-  font-family:var(--sans); font-size:13.5px; color:var(--ink-soft);
-  text-align:center;
+  margin-top:80px; padding:28px 24px 44px; border-top:1px solid var(--rule);
+  font-family:var(--sans); font-size:13.5px; color:var(--soft); text-align:center;
 }
-footer a{color:var(--ink-soft); margin:0 10px; text-decoration:none; border-bottom:1px solid var(--rule); display:inline-block; padding-bottom:1px;}
+footer a{color:var(--soft); margin:0 10px; text-decoration:none; border-bottom:1px solid var(--rule); display:inline-block; padding-bottom:1px;}
 footer a:hover{color:var(--blue); border-bottom-color:var(--blue);}
-footer .legal{margin-top:16px; opacity:.8;}
+footer .legal{margin-top:16px; opacity:.85;}
+
+@media (max-width:780px){
+  .games{grid-template-columns:1fr;}
+  .principles{grid-template-columns:1fr; gap:26px; margin-top:64px;}
+  .hero{padding:72px 0 116px;}
+}
 </style>
 </head>
 <body>
 
-<div class="wrap">
-  <header>
-    <div class="board" aria-hidden="true">
-      <span>5</span><span class="e">3</span><span>7</span>
-      <span class="e">6</span><span>1</span><span class="e">9</span>
-      <span>2</span><span class="e">8</span><span>4</span>
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Classic Games &nbsp;·&nbsp; Puzzle Apps</p>
+    <h1>Puzzles, <em>the quiet way.</em></h1>
+    <p class="lede">Clean, calm games for Android. No clutter, no noise, no countdown you didn't ask for &mdash; just a puzzle worth your time.</p>
+    <div class="hero-cta">
+      <a class="btn gold" href="#games">See our games</a>
     </div>
-    <h1>Sudoku</h1>
-    <p class="sub">Classic Number Puzzle</p>
-    <p class="lede">A quiet, careful sudoku game. No clutter, no noise, no countdown you didn't ask for — just a clean sheet of paper and a puzzle worth your time.</p>
+  </div>
+</section>
 
-    <div class="cta">
-      <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.maniarora.sudoku">Get it on Google Play</a>
-      <a class="btn" href="privacy.html">Privacy policy</a>
-      <a class="btn" href="app-ads.txt">app-ads.txt</a>
-    </div>
-  </header>
+<main class="wrap" id="games">
+  <div class="games">
 
-  <hr>
+    <article class="game">
+      <div class="art sudoku" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <rect x="4" y="4" width="112" height="112" rx="10" fill="#FFFDF7" stroke="#16181C" stroke-width="3"/>
+          <g stroke="#D9D4C6" stroke-width="1.5">
+            <line x1="41" y1="4" x2="41" y2="116"/><line x1="79" y1="4" x2="79" y2="116"/>
+            <line x1="4" y1="41" x2="116" y2="41"/><line x1="4" y1="79" x2="116" y2="79"/>
+          </g>
+          <g font-family="Georgia,serif" font-size="30" font-weight="700" text-anchor="middle" fill="#16181C">
+            <text x="22" y="32">5</text><text x="98" y="32">7</text>
+            <text x="60" y="70">1</text>
+            <text x="22" y="108">2</text><text x="98" y="108">4</text>
+          </g>
+          <g font-family="Georgia,serif" font-size="30" font-weight="700" text-anchor="middle" fill="#1565D8">
+            <text x="60" y="32">3</text><text x="22" y="70">6</text>
+            <text x="98" y="70">9</text><text x="60" y="108">8</text>
+          </g>
+        </svg>
+      </div>
+      <div class="body">
+        <p class="tag">Number puzzle</p>
+        <h2><a href="https://classicgamesapp.github.io/sudoku">Sudoku &ndash; Classic Number Puzzle</a></h2>
+        <p class="d">A quiet, careful sudoku game with a clean sheet of paper and a puzzle worth your time.</p>
+        <ul class="chips"><li>8 levels</li><li>Daily puzzle</li><li>Pencil notes</li><li>Plays offline</li></ul>
+        <div class="actions">
+          <a class="btn primary" href="https://classicgamesapp.github.io/sudoku">View game</a>
+        </div>
+      </div>
+    </article>
 
-  <h2>What's inside</h2>
-  <ul class="features">
-    <li><b>Eight difficulty levels</b><span>Beginner through Legend, unlocking as you win. Clear Legend and the 16&times;16 Colossus board opens up.</span></li>
-    <li><b>A new puzzle every day</b><span>One expert grid for everybody, and a streak that counts every day you solve it.</span></li>
-    <li><b>Pencil notes</b><span>Jot candidate numbers into a cell exactly as you would on paper, and clear them in one tap.</span></li>
-    <li><b>Plays offline</b><span>Puzzles are generated on your phone. No internet needed, ever.</span></li>
-    <li><b>Timed or untimed</b><span>Think as long as you like, or set a limit and find out how fast your logic really is.</span></li>
-    <li><b>One solution, always</b><span>Every grid is generated with exactly one answer, so logic alone gets you there. You never have to guess.</span></li>
-  </ul>
-</div>
+    <article class="game">
+      <div class="art jigsaw" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <path d="M20 20H40C40 6 60 6 60 20H80V40C94 40 94 60 80 60V80H60C60 66 40 66 40 80H20V60C34 60 34 40 20 40Z" fill="#FFFFFF" stroke="#F5B82E" stroke-width="3" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="body">
+        <p class="tag">Photo puzzle</p>
+        <h2><a href="https://classicgamesapp.github.io/jigsaw">Classic Jigsaw Puzzle</a></h2>
+        <p class="d">Relaxing photo puzzles with a hidden picture, just like the real thing. Take all the time you want.</p>
+        <ul class="chips"><li>54&ndash;300 pieces</li><li>Your own photos</li><li>Hints</li><li>Day &amp; night mode</li></ul>
+        <div class="actions">
+          <a class="btn primary" href="https://classicgamesapp.github.io/jigsaw">View game</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <section class="principles">
+    <div><span class="n">01</span><h3>Calm by design</h3><p>No clutter and no noise. The puzzle is the main thing on the screen.</p></div>
+    <div><span class="n">02</span><h3>Your pace</h3><p>No countdowns you didn't ask for. Play for five minutes or an evening.</p></div>
+    <div><span class="n">03</span><h3>Clean and simple</h3><p>Easy to pick up, easy to put down, and easy to come back to where you left off.</p></div>
+  </section>
+
+  <section class="contact">
+    <h2>Say hello</h2>
+    <p>Questions, feedback or an idea for the next puzzle? We read every message.</p>
+    <a class="btn gold" href="mailto:app.classic.games@gmail.com">app.classic.games@gmail.com</a>
+  </section>
+</main>
 
 <footer>
-  <a href="privacy.html">Privacy policy</a>
-  <a href="app-ads.txt">app-ads.txt</a>
-  <a href="https://play.google.com/store/apps/details?id=com.maniarora.sudoku">Google Play</a>
-  <p class="legal">&copy; 2026 Mani Arora. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+  <a href="https://classicgamesapp.github.io/sudoku">Sudoku</a>
+  <a href="https://classicgamesapp.github.io/jigsaw">Jigsaw</a>
+  <a href="https://classicgamesapp.github.io/privacy.html">Sudoku privacy</a>
+  <a href="https://classicgamesapp.github.io/jigsaw-privacy.html">Jigsaw privacy</a>
+  <a href="https://classicgamesapp.github.io/app-ads.txt">app-ads.txt</a>
+  <p class="legal">&copy; 2026 Classic Games. Google Play and the Google Play logo are trademarks of Google LLC.</p>
 </footer>
 
 </body>
